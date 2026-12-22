@@ -4,48 +4,70 @@
   <style>
     .ink { color: #096c3a }
     .power { stroke: #17883c }
-    .cyan { color: #009eb4 }
-    .pink { color: #de2a6d }
+    .cyan { color: #0095ab }
+    .pink { color: #d52764 }
     @media (prefers-color-scheme: dark) {
       .ink { color: #8ef3a7 }
       .power { stroke: #4ae357 }
       .cyan { color: #16dff1 }
       .pink { color: #ff4b96 }
     }
-    /* Only the coloured edges move. The main letters stay intact. */
     @media (prefers-reduced-motion: no-preference) {
-      .cyan-shift { animation: left 13s steps(1,end) infinite }
-      .pink-shift { animation: right 19s steps(1,end) infinite }
+      .echo { animation: drift 19s steps(1,end) infinite }
+      .lift { animation: lift 13s steps(1,end) infinite }
+      .drop { animation: drop 17s steps(1,end) infinite }
     }
-    @keyframes left {
-      0%, 10%, 44%, 75%, 100% { transform: translateX(0) }
-      7%, 42%, 73% { transform: translateX(-2px) }
+    @keyframes lift {
+      0%, 9%, 44%, 77%, 100% { transform: translateY(0) }
+      7%, 42%, 75% { transform: translateY(-1.25px) }
     }
-    @keyframes right {
-      0%, 18%, 49%, 88%, 100% { transform: translateX(0) }
-      16%, 47%, 86% { transform: translateX(2px) }
+    @keyframes drop {
+      0%, 19%, 50%, 91%, 100% { transform: translateY(0) }
+      17%, 48%, 90% { transform: translateY(1.25px) }
+    }
+    @keyframes drift {
+      0%, 25%, 61%, 94%, 100% { transform: translateX(0) }
+      23%, 59%, 93% { transform: translateX(-1.5px) }
     }
   </style>
   <defs>
-    <g id="letters" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round">
-      <path d="M6 14v8 M6 16l2-2h4l2 2v6
-               M25 22h-5l-2-2v-4l2-2h4l2 2v2h-8
-               M34 11v9l2 2h3 M31 14h7
-               M43 10v12 M44 15l1-1h4l2 2v4l-2 2h-4l-1-1
-               M75 14h-6l-2 2 2 2h5l2 2-2 2h-6
-               M80 14v12 M81 15l1-1h4l2 2v4l-2 2h-4l-1-1
-               M93 10h3v10l2 2h3"/>
+    <g id="word" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round">
+      <path d="M6 14v8 M6 16l2-2h4l2 2v6"/>
+      <path transform="translate(0 -1.25)" d="M25 22h-5l-2-2v-4l2-2h4l2 2v2h-8"/>
+      <path transform="translate(0 1.25)" d="M34 11v9l2 2h3 M31 14h7"/>
+      <path transform="translate(0 -0.5)" d="M43 10v12 M44 15l1-1h4l2 2v4l-2 2h-4l-1-1"/>
+      <path transform="translate(0 1)" d="M75 14h-6l-2 2 2 2h5l2 2-2 2h-6"/>
+      <path transform="translate(0 -1)" d="M80 14v12 M81 15l1-1h4l2 2v4l-2 2h-4l-1-1"/>
+      <path transform="translate(0 1.5)" d="M93 10h3v10l2 2h3"/>
     </g>
-    <clipPath id="edges"><path d="M0 13h28v2H0z M13 19h38v1.5H13z M40 11h12v1.5H40z M65 14h28v1.5H65z M66 21h39v1.5H66z M91 10h13v2H91z"/></clipPath>
+    <clipPath id="fixed"><path d="M0 4H9V32H0z M11 4H21V32H11z M23 4H46V32H23z M48 4H70.25V32H48z M72.25 4H118V32H72.25z"/></clipPath>
+    <clipPath id="up"><path d="M9 4H11V32H9z M46 4H48V32H46z"/></clipPath>
+    <clipPath id="down"><path d="M21 4H23V32H21z M70.25 4H72.25V32H70.25z"/></clipPath>
+    <clipPath id="edges"><path d="M3 16h13v1.5H3z M17 19h16v1.5H17z M31 14h13v1.5H31z M65 21h12v1.5H65z M79 15h19v1.5H79z"/></clipPath>
   </defs>
   <g clip-path="url(#edges)">
-    <g class="cyan-shift"><use xlink:href="#letters" class="cyan" x="-1.5"/></g>
-    <g class="pink-shift"><use xlink:href="#letters" class="pink" x="1.5"/></g>
+    <g class="echo">
+      <use xlink:href="#word" class="cyan" x="-1.5"/>
+      <use xlink:href="#word" class="pink" x="1.5"/>
+    </g>
   </g>
-  <use xlink:href="#letters" class="ink"/>
-  <!-- The power button in the ROCS logo stands in for the letter o. -->
+  <!-- Isolate columns of the actual strokes and offset them on the Y axis. -->
+  <use xlink:href="#word" class="ink" clip-path="url(#fixed)"/>
+  <g clip-path="url(#up)">
+    <g class="lift">
+      <use xlink:href="#word" class="cyan" y="-3.25"/>
+      <use xlink:href="#word" class="ink" y="-1.75"/>
+    </g>
+  </g>
+  <g clip-path="url(#down)">
+    <g class="drop">
+      <use xlink:href="#word" class="pink" y="3.25"/>
+      <use xlink:href="#word" class="ink" y="1.75"/>
+    </g>
+  </g>
+  <!-- The power symbol from the ROCS avatar stays on the baseline. -->
   <path class="power" d="M56 14.5a4.6 4.6 0 1 0 6 0 M59 11v5 M105 23h7"
         stroke-width="2" stroke-linecap="square" fill="none"/>
-  <path d="M2 19h2 M28 12h3 M82 25h5 M106 19h5" class="cyan" stroke="currentColor"/>
-  <path d="M21 25h6 M46 11h4 M70 12h4 M111 23h4" class="pink" stroke="currentColor"/>
+  <path d="M2 19h2 M28 12h3 M84 24h2 M106 19h5" class="cyan" stroke="currentColor"/>
+  <path d="M37 26h4 M89 11h3 M97 26h2 M111 23h4" class="pink" stroke="currentColor"/>
 </svg>
