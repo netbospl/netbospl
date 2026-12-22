@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="118" height="36" viewBox="0 0 118 36" role="img" aria-labelledby="title">
+  <title id="title">netbospl_</title>
+  <style>
+    .ink { color: #168048 }
+    .power { stroke: #299d3b }
+    @media (prefers-color-scheme: dark) {
+      .ink { color: #80dc9a }
+      .power { stroke: #46d455 }
+    }
+    /* Two independent rhythms keep the little breaks in the lettering irregular. */
+    @media (prefers-reduced-motion: no-preference) {
+      .slice { animation: shift 17s steps(1,end) infinite }
+      .echo { animation: split 23s steps(1,end) infinite }
+    }
+    @keyframes shift {
+      0%, 7.1%, 42.8%, 91.6%, 100% { transform: translateX(0) }
+      6%, 42.1%, 90.4% { transform: translateX(-3px) }
+      6.5%, 91% { transform: translateX(2px) }
+    }
+    @keyframes split {
+      0%, 18.8%, 66.6%, 100% { opacity: 0 }
+      18%, 66% { opacity: .85 }
+    }
+  </style>
+  <defs>
+    <!-- Hand-drawn monospaced letters. The power button replaces the o. -->
+    <g id="word" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round">
+      <path d="M6 14v8 M6 16l2-2h4l2 2v6
+               M25 22h-5l-2-2v-4l2-2h4l2 2v2h-8
+               M34 11v9l2 2h3 M31 14h7
+               M43 10v12 M44 15l1-1h4l2 2v4l-2 2h-4l-1-1
+               M75 14h-6l-2 2 2 2h5l2 2-2 2h-6
+               M80 14v12 M81 15l1-1h4l2 2v4l-2 2h-4l-1-1
+               M93 10h3v10l2 2h3"/>
+      <path class="power" d="M56 14.5a4.6 4.6 0 1 0 6 0 M59 11v5 M105 23h7"/>
+    </g>
+    <clipPath id="body"><path d="M0 0h118v17H0z M0 19h118v17H0z"/></clipPath>
+    <clipPath id="band"><path d="M0 17h118v2H0z"/></clipPath>
+    <clipPath id="fringe"><path d="M4 14h45v1H4z M65 20h43v2H65z"/></clipPath>
+  </defs>
+  <g class="ink">
+    <use xlink:href="#word" clip-path="url(#body)"/>
+    <g clip-path="url(#band)"><use xlink:href="#word" class="slice"/></g>
+  </g>
+  <g class="echo" opacity="0" clip-path="url(#fringe)">
+    <use xlink:href="#word" x="-3" color="#18bfd3"/>
+    <use xlink:href="#word" x="3" color="#df6097"/>
+  </g>
+</svg>

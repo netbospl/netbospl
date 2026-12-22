@@ -1,4 +1,4 @@
-# Hi, I’m Piotr Matela
+# H̷i, I’m Piotr Matela <img align="right" src="./assets/netbospl.svg" width="118" alt="">
 
 **I’m looking for a fully remote IT support or service desk role.**  
 United Kingdom · English & Polish · [Connect on LinkedIn](https://www.linkedin.com/in/piotr-matela-00b9ba129/)
@@ -7,7 +7,7 @@ I troubleshoot Windows and Linux PCs, networks and backups. I explain fixes in p
 
 ## How I’d handle a support ticket
 
-> “The backup finished, but I can’t find my files on the server.”
+> “The backup finished, but I can’t find my fi̷l̲es on the server.”
 
 1. **Trace the copy.** Check the job log for the time and destination of the last backup.
 2. **Check the share.** A folder can still exist locally when the network share is unmounted. My [Linux backup tool](https://github.com/netbospl/UsefullScripts/blob/3845c6fc8d8d8ed47421cf1a110dfd7bfab0e2a7/rsync-backup-tui.sh#L110-L127) checks for a mount point. I’d also confirm it points to the right server and share.
