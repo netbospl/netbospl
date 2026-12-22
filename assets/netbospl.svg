@@ -12,19 +12,18 @@
       .cyan { color: #16dff1 }
       .pink { color: #ff4b96 }
     }
-    /* The displaced strips and colour fringes remain visible without motion. */
+    /* Only the coloured edges move. The main letters stay intact. */
     @media (prefers-reduced-motion: no-preference) {
-      .shift { animation: offset 13s steps(1,end) infinite }
-      .echo { animation: drift 19s steps(1,end) infinite }
+      .cyan-shift { animation: left 13s steps(1,end) infinite }
+      .pink-shift { animation: right 19s steps(1,end) infinite }
     }
-    @keyframes offset {
-      0%, 11%, 45%, 77%, 100% { transform: translateX(0) }
-      7%, 42%, 73% { transform: translateX(5px) }
-      9%, 75% { transform: translateX(-1.5px) }
+    @keyframes left {
+      0%, 10%, 44%, 75%, 100% { transform: translateX(0) }
+      7%, 42%, 73% { transform: translateX(-2px) }
     }
-    @keyframes drift {
+    @keyframes right {
       0%, 18%, 49%, 88%, 100% { transform: translateX(0) }
-      16%, 47%, 86% { transform: translateX(-2px) }
+      16%, 47%, 86% { transform: translateX(2px) }
     }
   </style>
   <defs>
@@ -37,31 +36,16 @@
                M80 14v12 M81 15l1-1h4l2 2v4l-2 2h-4l-1-1
                M93 10h3v10l2 2h3"/>
     </g>
-    <clipPath id="solid"><path d="M0 4h118v12H0z M0 18h118v3H0z M0 22h118v10H0z"/></clipPath>
-    <clipPath id="middle"><path d="M0 16h118v2H0z"/></clipPath>
-    <clipPath id="lower"><path d="M0 21h118v1H0z"/></clipPath>
-    <clipPath id="edges"><path d="M0 13h52v2H0z M10 18h38v2H10z M65 10h44v5H65z M65 19h42v4H65z"/></clipPath>
+    <clipPath id="edges"><path d="M0 13h28v2H0z M13 19h38v1.5H13z M40 11h12v1.5H40z M65 14h28v1.5H65z M66 21h39v1.5H66z M91 10h13v2H91z"/></clipPath>
   </defs>
   <g clip-path="url(#edges)">
-    <g class="echo">
-      <use xlink:href="#letters" class="cyan" x="-1.5"/>
-      <use xlink:href="#letters" class="pink" x="1.5"/>
-    </g>
+    <g class="cyan-shift"><use xlink:href="#letters" class="cyan" x="-1.5"/></g>
+    <g class="pink-shift"><use xlink:href="#letters" class="pink" x="1.5"/></g>
   </g>
-  <g class="ink">
-    <use xlink:href="#letters" clip-path="url(#solid)"/>
-    <g clip-path="url(#middle)">
-      <g class="shift">
-        <use xlink:href="#letters" class="pink" x="1"/>
-        <use xlink:href="#letters" class="cyan" x="-3"/>
-        <use xlink:href="#letters" x="-2"/>
-      </g>
-    </g>
-    <g clip-path="url(#lower)"><use xlink:href="#letters" x="1.5"/></g>
-  </g>
+  <use xlink:href="#letters" class="ink"/>
   <!-- The power button in the ROCS logo stands in for the letter o. -->
   <path class="power" d="M56 14.5a4.6 4.6 0 1 0 6 0 M59 11v5 M105 23h7"
         stroke-width="2" stroke-linecap="square" fill="none"/>
-  <path d="M2 19h6 M40 12h5 M82 24h5 M106 19h4" class="cyan" stroke="currentColor"/>
-  <path d="M21 24h6 M46 20h5 M70 12h4 M98 17h6 M111 23h4" class="pink" stroke="currentColor"/>
+  <path d="M2 19h2 M28 12h3 M82 25h5 M106 19h5" class="cyan" stroke="currentColor"/>
+  <path d="M21 25h6 M46 11h4 M70 12h4 M111 23h4" class="pink" stroke="currentColor"/>
 </svg>
